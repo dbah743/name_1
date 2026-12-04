@@ -1,1 +1,36 @@
+from gpiozero import MCP3008
+from time import sleep
+import random
+
+
+# Initialize the MCP3008 on Channel 0 (CH0)
+# By default, this uses SPI bus 0, device 0 (CE0)
+slider = MCP3008(channel=0)
+
+
+#choose number
+numbers = list(range(0,101))
+target = random.choice(numbers)
+
+#enter guess
+player1 = input("press enter after choosing slider position")
+value1 = slider.value * 100
+print("player1 chose this value: ", value1)
+player2 = input("press enter after choosing slider position")
+value2 = slider.value * 100
+print("player2 chose this value: ", value2)
+
+#choose winner
+diff1 = abs(value1 - target)
+diff2 = abs(value2 - target)
+
+print(f"\nThe number was: {target}")
+
+#compare guesses
+if diff1 < diff2:
+    print("player1 is correct!")
+elif diff2 < diff1:
+    print("player2 is correct!")
+else:
+    print("It's a tie!")
 
